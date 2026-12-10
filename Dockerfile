@@ -1,4 +1,4 @@
-FROM postgres:19-alpine
+FROM postgres:19.0-alpine
 
 # Labels
 LABEL maintainer="Charles Lu <github.com/charleszlu>"
