@@ -1,4 +1,4 @@
-FROM alpine
+FROM postgres:19-alpine
 
 # Labels
 LABEL maintainer="Charles Lu <github.com/charleszlu>"
@@ -6,8 +6,8 @@ LABEL maintainer="Charles Lu <github.com/charleszlu>"
 # Environment variables (with default values)
 ENV CRON_LOG_LEVEL=8
 
-# Packages installation
-RUN apk --update add --no-cache bash bzip2 gzip postgresql-client tzdata
+# Packages installation (PostgreSQL 19 client tools come with the base image)
+RUN apk --update add --no-cache bash bzip2 gzip tzdata
 
 # Copy files to the image
 COPY autopostgresqlbackup.conf /etc/default/autopostgresqlbackup
